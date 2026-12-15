@@ -1,0 +1,296 @@
+
+    <!DOCTYPE html>
+    <html lang="lv">
+    <head>
+        <meta charset="utf-8">
+        <title>QUEEN Z | GTSRB Report</title>
+        <style>
+            body {
+                background: #FFF0F5;
+                font-family: Arial, sans-serif;
+                color: #333;
+                max-width: 1150px;
+                margin: 30px auto;
+                padding: 20px;
+            }
+
+            h1, h2, h3 {
+                color: #B83E77;
+            }
+
+            header {
+                text-align: center;
+                padding: 30px;
+            }
+
+            section, nav, article {
+                background: white;
+                padding: 25px;
+                margin-bottom: 20px;
+                border-radius: 16px;
+            }
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+
+            a {
+                color: #B83E77;
+            }
+
+            .metrics {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 15px;
+                margin-bottom: 20px;
+            }
+
+            .metric {
+                background: white;
+                border-radius: 15px;
+                padding: 25px;
+                flex: 1;
+                text-align: center;
+            }
+
+            .metric strong {
+                color: #B83E77;
+                display: block;
+                font-size: 30px;
+                margin-top: 10px;
+            }
+
+            table {
+                border-collapse: collapse;
+                width: 100%;
+            }
+
+            td, th {
+                padding: 12px;
+                text-align: left;
+                border-bottom: 1px solid #E5A5BF;
+            }
+
+            th {
+                background: #FCE4EE;
+            }
+
+            .caption {
+                line-height: 1.6;
+                color: #555;
+            }
+
+            footer {
+                color: #B83E77;
+                text-align: center;
+                padding: 20px;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <header>
+            <h1>♛ QUEEN Z</h1>
+            <h2>TRAFFIC SIGN RECOGNITION</h2>
+            <p>Žanete Zunda | Latvijas Universitāte</p>
+        </header>
+
+        <div class="metrics">
+
+            <div class="metric">
+                TEST ACCURACY
+                <strong>98.34%</strong>
+            </div>
+
+            <div class="metric">
+                MACRO F1
+                <strong>96.44%</strong>
+            </div>
+
+            <div class="metric">
+                TESTA ATTĒLI
+                <strong>12630</strong>
+            </div>
+
+            <div class="metric">
+                KLASES
+                <strong>43</strong>
+            </div>
+
+        </div>
+
+        <section>
+            <h2>Mērķis sasniegts</h2>
+
+            <p>
+                Modelis izvēlēts pēc validācijas kopas
+                rezultātiem. Testa kopa izmantota tikai
+                gala vērtēšanai.
+            </p>
+
+            <p>
+                Datu izpēti skatīt 1. un 2. att.,
+                eksperimentus un apmācības līknes —
+                3. un 4. att., bet testa rezultātus —
+                5. un 6. att.
+                Filtru darbība aplūkota 7. att.,
+                kļūdainās prognozes — 8. att.
+            </p>
+        </section>
+
+        <nav>
+            <h2>Satura rādītājs</h2>
+            <ol style="list-style:none;padding-left:0">
+                <li><a href="#fig1">1. Klašu sadalījums</a></li><li><a href="#fig2">2. Ceļa zīmju piemēri</a></li><li><a href="#fig3">3. Modeļu salīdzinājums</a></li><li><a href="#fig4">4. Treniņa un validācijas līknes</a></li><li><a href="#fig5">5. Testa attēlu prognozes</a></li><li><a href="#fig6">6. Kļūdu matrica</a></li><li><a href="#fig7">7. Konvolūcijas filtru redze</a></li><li><a href="#fig8">8. Pārliecinošākās kļūdainās prognozes</a></li>
+            </ol>
+            <a href="#errors">Kļūdu padziļināta analīze</a>
+        </nav>
+
+        <section>
+            <h2>Eksperimentu rezultāti</h2>
+
+            <table>
+                <tr>
+                    <th>Modelis</th>
+                    <th>Validation accuracy</th>
+                    <th>Labākā epoha</th>
+                </tr>
+
+                <tr><td>Baseline CNN</td><td>87.15%</td><td>13</td></tr><tr><td>+ BatchNorm</td><td>95.47%</td><td>5</td></tr><tr><td>+ Augmentation</td><td>96.60%</td><td>13</td></tr><tr><td>+ Dropout and deeper CNN</td><td>98.75%</td><td>12</td></tr>
+
+            </table>
+        </section>
+
+        
+        <section id="fig1">
+            <h2>1. Klašu sadalījums</h2>
+            <img src="class_distribution.png" alt="Klašu sadalījums">
+            <p class="caption">
+                1. att. Klašu attēlu skaits atšķiras, tādēļ papildus accuracy izmanto macro F1.
+            </p>
+        </section>
+        
+        <section id="fig2">
+            <h2>2. Ceļa zīmju piemēri</h2>
+            <img src="class_samples.png" alt="Ceļa zīmju piemēri">
+            <p class="caption">
+                2. att. Redzamas visas 43 klases un attēlu atšķirības treniņa datos.
+            </p>
+        </section>
+        
+        <section id="fig3">
+            <h2>3. Modeļu salīdzinājums</h2>
+            <img src="experiments.png" alt="Modeļu salīdzinājums">
+            <p class="caption">
+                3. att. Labākais modelis ir + Dropout and deeper CNN ar validācijas precizitāti 98.75%.
+            </p>
+        </section>
+        
+        <section id="fig4">
+            <h2>4. Treniņa un validācijas līknes</h2>
+            <img src="training_curves.png" alt="Treniņa un validācijas līknes">
+            <p class="caption">
+                4. att. Iespējama pārmācīšanās no 8. epohas: validācijas loss pieaug, kamēr treniņa loss samazinās.
+            </p>
+        </section>
+        
+        <section id="fig5">
+            <h2>5. Testa attēlu prognozes</h2>
+            <img src="predictions.png" alt="Testa attēlu prognozes">
+            <p class="caption">
+                5. att. Zaļi rāmji apzīmē pareizas prognozes, sarkani — kļūdainas. Režģī iekļauti arī tumši un mazāk detalizēti attēli.
+            </p>
+        </section>
+        
+        <section id="fig6">
+            <h2>6. Kļūdu matrica</h2>
+            <img src="confusion_matrix.png" alt="Kļūdu matrica">
+            <p class="caption">
+                6. att. Biežāk jauktās klases: Gājēji → Bīstami pagriezieni: 28 reizes; Citas briesmas → Gājēji: 22 reizes; Sniegs / apledojums → Slidens ceļš: 22 reizes; Bīstami pagriezieni → Krustojums ar mazāk svarīgu ceļu: 10 reizes; Ceļa darbi → Luksofors: 10 reizes
+            </p>
+        </section>
+        
+        <section id="fig7">
+            <h2>7. Konvolūcijas filtru redze</h2>
+            <img src="feature_maps.png" alt="Konvolūcijas filtru redze">
+            <p class="caption">
+                7. att. Pirmā slāņa filtri attēlo dažādas vizuālās pazīmes. Filtram 1 lielākā korelācija no pārbaudītajām pazīmēm ir ar sarkanās un zilās krāsas atšķirību (r = 0.81). Filtram 2 lielākā korelācija no pārbaudītajām pazīmēm ir ar spilgtumu (r = -0.16). Filtram 3 lielākā korelācija no pārbaudītajām pazīmēm ir ar spilgtumu (r = -0.44).
+            </p>
+        </section>
+        
+        <section id="fig8">
+            <h2>8. Pārliecinošākās kļūdainās prognozes</h2>
+            <img src="error_analysis.png" alt="Pārliecinošākās kļūdainās prognozes">
+            <p class="caption">
+                8. att. Atlasītas kļūdas ar augstākajām prognozētajām varbūtībām. Pārliecība negarantē pareizu rezultātu.
+            </p>
+        </section>
+        
+
+        <section id="errors">
+            <h2>Kļūdu padziļināta analīze</h2>
+            
+        <article>
+            <h3>Kļūda Nr. 1</h3>
+            <p>Patiesā klase: Sniegs / apledojums</p>
+            <p>Prognoze: Slidens ceļš</p>
+            <p>Pārliecība: 100.00%</p>
+            <p>Attēls ir ļoti gaišs un pikseļains. Abām zīmēm ir līdzīga trīsstūrveida forma un sarkana apmale. Iekšējais simbols nav pietiekami skaidri saskatāms.</p>
+        </article>
+        
+        <article>
+            <h3>Kļūda Nr. 2</h3>
+            <p>Patiesā klase: 50 km/h</p>
+            <p>Prognoze: 30 km/h</p>
+            <p>Pārliecība: 99.99%</p>
+            <p>Attēls ir ļoti tumšs un ar zemu kontrastu. Cipari 5 un 3 ir grūti atšķirami, kas, iespējams, izraisīja kļūdaino prognozi.</p>
+        </article>
+        
+        <article>
+            <h3>Kļūda Nr. 3</h3>
+            <p>Patiesā klase: 100 km/h</p>
+            <p>Prognoze: 120 km/h</p>
+            <p>Pārliecība: 99.99%</p>
+            <p>Zīmes iekšpuse ir tumša un izplūdusi. Abām zīmēm ir vienāda forma, bet ciparu atšķirības attēlā ir grūti saskatāmas.</p>
+        </article>
+        
+            <p>
+                Automātiski noteiktie iespējamie kļūdu
+                iemesli jāpārbauda vizuāli.
+            </p>
+        </section>
+
+        <section>
+            <h2>Secinājumi</h2>
+
+            <p>
+                Labākais modelis:
+                + Dropout and deeper CNN.
+                Testa precizitāte: 98.34%.
+                Macro F1: 96.44%.
+            </p>
+
+            <p>
+                Attēlu augmentācijā netika izmantota
+                spoguļošana, jo tā var mainīt
+                ceļa zīmju nozīmi.
+            </p>
+
+            <p>
+                Treniņa un validācijas kopas tika
+                nodalītas pa attēlu sērijām.
+                Tas mazina līdzīgu kadru nonākšanu
+                abās datu kopās.
+            </p>
+        </section>
+
+        <footer>
+            Designed by Žanete Zunda ♡
+            <br>QUEEN Z | GTSRB
+        </footer>
+
+    </body>
+    </html>
+    

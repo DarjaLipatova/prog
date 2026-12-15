@@ -1,0 +1,56 @@
+{
+    "model": "+ Dropout and deeper CNN",
+    "accuracy": 0.9833729216152018,
+    "macro_f1": 0.9644158744075626,
+    "test_images": 12630,
+    "confused_classes": [
+        {
+            "actual": "Gājēji",
+            "predicted": "Bīstami pagriezieni",
+            "count": 28
+        },
+        {
+            "actual": "Citas briesmas",
+            "predicted": "Gājēji",
+            "count": 22
+        },
+        {
+            "actual": "Sniegs / apledojums",
+            "predicted": "Slidens ceļš",
+            "count": 22
+        },
+        {
+            "actual": "Bīstami pagriezieni",
+            "predicted": "Krustojums ar mazāk svarīgu ceļu",
+            "count": 10
+        },
+        {
+            "actual": "Ceļa darbi",
+            "predicted": "Luksofors",
+            "count": 10
+        }
+    ],
+    "errors": [
+        {
+            "index": 5280,
+            "actual": "Sniegs / apledojums",
+            "predicted": "Slidens ceļš",
+            "confidence": 0.9999833106994629,
+            "reason": "Attēls ir ļoti gaišs un pikseļains. Abām zīmēm ir līdzīga trīsstūrveida forma un sarkana apmale. Iekšējais simbols nav pietiekami skaidri saskatāms."
+        },
+        {
+            "index": 2494,
+            "actual": "50 km/h",
+            "predicted": "30 km/h",
+            "confidence": 0.9999475479125977,
+            "reason": "Attēls ir ļoti tumšs un ar zemu kontrastu. Cipari 5 un 3 ir grūti atšķirami, kas, iespējams, izraisīja kļūdaino prognozi."
+        },
+        {
+            "index": 7330,
+            "actual": "100 km/h",
+            "predicted": "120 km/h",
+            "confidence": 0.999897837638855,
+            "reason": "Zīmes iekšpuse ir tumša un izplūdusi. Abām zīmēm ir vienāda forma, bet ciparu atšķirības attēlā ir grūti saskatāmas."
+        }
+    ]
+}
