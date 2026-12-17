@@ -16,8 +16,8 @@ Tikai Tkinter (standarta bibliotēka).
 ## Kā darbojas
 
 Viena funkcija `search` dara abus algoritmus. Atšķirība ir tikai vienā rindā:
-- **BFS** ņem šūnu no rindas **sākuma** (`popleft`) — vispirms apskata tuvās šūnas, tāpēc atrod īsāko ceļu.
-- **DFS** ņem šūnu no rindas **beigām** (`pop`) — iet dziļumā, ceļš var būt garāks.
+- **BFS** ņem šūnu no rindas **sākuma** (`todo.pop(0)`) — vispirms apskata tuvās šūnas, tāpēc atrod īsāko ceļu.
+- **DFS** ņem šūnu no rindas **beigām** (`todo.pop()`) — iet dziļumā, ceļš var būt garāks.
 
 `came_from` atceras, no kuras šūnas atnācām; ceļu saliek, ejot atpakaļ no B līdz A.
 

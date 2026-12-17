@@ -2,7 +2,7 @@
 
 ```
 pip install -r requirements.txt
-python live.py       # logs: modelis mācās tiešraidē (~20-60 s)
+python live.py       # logs: modelis mācās tiešraidē (~1-2 min)
 python train.py      # pilnais treniņš, 4 eksperimenti (~10 min)
 python evaluate.py   # gala vērtējums testa kopā + report/report.html
 ```
@@ -43,7 +43,7 @@ Konvolūcija ar mazu filtru „slīd” pa attēlu un meklē rakstus (malas, kr�
 Biežāk sajauktās „dvīņu zīmes”: 120 → 80 km/h (25×), 100 → 120 km/h (24×), bīstami pagriezieni → citas briesmas (17×),
 iebraukt aizliegts → STOP (15×). Ātruma zīmes atšķiras tikai ar cipariem, 32×32 attēlā tie ir dažu pikseļu lieli.
 
-## 3 pārliecinātākās kļūdas (6. att.)
+## 3 pārliecinātākās kļūdas (7. att.)
 
 1. **50 km/h → 30 km/h (100 %)** — attēls ļoti tumšs, cipars „5” gandrīz nav redzams, un tā forma līdzīga „3”.
 2. **Pa labi → Taisni vai pa labi (100 %)** — bulta vispirms iet uz augšu un tad pagriežas, tāpēc izskatās kā abas zīmes kopā.
