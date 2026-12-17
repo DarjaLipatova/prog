@@ -1,0 +1,2 @@
+v2d vs kristers    : 29W 2D 17L  (as X 19/24, as O 10/24)  score 62%  
+worst move time v2d: 1.046s

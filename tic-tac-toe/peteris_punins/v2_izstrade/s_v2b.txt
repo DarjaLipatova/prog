@@ -1,0 +1,2 @@
+v2b vs kristers    : 24W 0D 24L  (as X 17/24, as O 7/24)  score 50%  
+worst move time v2b: 0.820s

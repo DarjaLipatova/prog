@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="lv">
+<head><meta charset="utf-8"><title>Cusku Q-learning atskaite</title>
+<style>body{font-family:sans-serif;max-width:980px;margin:auto;padding:24px;color:#222}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}figure{border:1px solid #ddd;padding:12px}
+img{max-width:100%}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:8px}</style></head>
+<body>
+<h1>1. Macsanas linija</h1>
+<p>Attels parada slidosa viduja rezultata izmainas katra 100 speles intervala.</p>
+<img src="learning_curve.svg" alt="Macsanas linija">
+<h1>2. Pirms un pec</h1>
+<div class="grid">
+<figure><h2>Pirms trenešanas</h2><p>Agentam nav iegaabas Q-veribibas, un tas izpildes nejaušas darbibas.</p></figure>
+<figure><h2>Pēc 12 000 spēlēm</h2><p>Aģents izmanto iemācītu Q tabulu un izvairās no tiešas nāves.</p></figure>
+</div>
+<h1>3. Salīdzinājums</h1>
+<table><tr><th>Karte</th><th>Pauls Q</th><th>Nejaušais</th></tr><tr><td>karte_1</td><td>2.4</td><td>0.1</td></tr><tr><td>karte_2</td><td>2.0</td><td>0.1</td></tr><tr><td>karte_3</td><td>1.6</td><td>0.1</td></tr></table>
+<h1>4. Naves iemesli</h1>
+<ul><li>aprite: 78</li><li>siena: 1</li><li>kermenis: 1</li></ul>
+<h1>5. Siltumkarte</h1>
+<p>Sarkanāks laukums atbilst biežākai nāvei tajā šūnā.</p>
+<img src="heatmap.svg" alt="Naves siltumkarte">
+<h1>Secinājumi</h1>
+<p>Papildu ceļa attāluma pazīmes palīdz aģentam labāk orientēties uz trīs kartēm.
+Pārnese uz savu karti ir atsevišķi jāpārbauda.</p>
+</body></html>

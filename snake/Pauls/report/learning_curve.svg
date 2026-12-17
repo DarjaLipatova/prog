@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380">
+<rect width="720" height="380" fill="white"/>
+<text x="360" y="22" text-anchor="middle" font-family="sans-serif" font-size="18">Learning curve</text>
+<line x1="45" y1="350.0" x2="675" y2="350.0" stroke="#ddd"/>
+<text x="37" y="354.0" text-anchor="end" font-size="12">0</text>
+<line x1="45" y1="331.2" x2="675" y2="331.2" stroke="#ddd"/>
+<text x="37" y="335.2" text-anchor="end" font-size="12">1</text>
+<line x1="45" y1="312.4" x2="675" y2="312.4" stroke="#ddd"/>
+<text x="37" y="316.4" text-anchor="end" font-size="12">2</text>
+<line x1="45" y1="293.5" x2="675" y2="293.5" stroke="#ddd"/>
+<text x="37" y="297.5" text-anchor="end" font-size="12">3</text>
+<line x1="45" y1="274.7" x2="675" y2="274.7" stroke="#ddd"/>
+<text x="37" y="278.7" text-anchor="end" font-size="12">4</text>
+<line x1="45" y1="255.9" x2="675" y2="255.9" stroke="#ddd"/>
+<text x="37" y="259.9" text-anchor="end" font-size="12">5</text>
+<line x1="45" y1="237.1" x2="675" y2="237.1" stroke="#ddd"/>
+<text x="37" y="241.1" text-anchor="end" font-size="12">6</text>
+<line x1="45" y1="218.2" x2="675" y2="218.2" stroke="#ddd"/>
+<text x="37" y="222.2" text-anchor="end" font-size="12">7</text>
+<line x1="45" y1="199.4" x2="675" y2="199.4" stroke="#ddd"/>
+<text x="37" y="203.4" text-anchor="end" font-size="12">8</text>
+<line x1="45" y1="180.6" x2="675" y2="180.6" stroke="#ddd"/>
+<text x="37" y="184.6" text-anchor="end" font-size="12">9</text>
+<line x1="45" y1="161.8" x2="675" y2="161.8" stroke="#ddd"/>
+<text x="37" y="165.8" text-anchor="end" font-size="12">10</text>
+<line x1="45" y1="142.9" x2="675" y2="142.9" stroke="#ddd"/>
+<text x="37" y="146.9" text-anchor="end" font-size="12">11</text>
+<line x1="45" y1="124.1" x2="675" y2="124.1" stroke="#ddd"/>
+<text x="37" y="128.1" text-anchor="end" font-size="12">12</text>
+<line x1="45" y1="105.3" x2="675" y2="105.3" stroke="#ddd"/>
+<text x="37" y="109.3" text-anchor="end" font-size="12">13</text>
+<line x1="45" y1="86.5" x2="675" y2="86.5" stroke="#ddd"/>
+<text x="37" y="90.5" text-anchor="end" font-size="12">14</text>
+<line x1="45" y1="67.6" x2="675" y2="67.6" stroke="#ddd"/>
+<text x="37" y="71.6" text-anchor="end" font-size="12">15</text>
+<line x1="45" y1="48.8" x2="675" y2="48.8" stroke="#ddd"/>
+<text x="37" y="52.8" text-anchor="end" font-size="12">16</text>
+<line x1="45" y1="30.0" x2="675" y2="30.0" stroke="#ddd"/>
+<text x="37" y="34.0" text-anchor="end" font-size="12">17</text>
+<polyline points="45.0,347.2 66.0,348.1 87.0,349.6 108.0,346.0 129.0,346.8 150.0,347.2 171.0,346.0 192.0,346.2 213.1,344.5 234.1,344.5 255.1,343.4 276.1,344.5 297.1,341.5 318.1,340.4 339.1,340.4 360.1,339.8 381.1,336.1 402.1,334.0 423.1,335.3 444.1,331.9 465.1,331.6 486.1,329.9 507.2,321.8 528.2,319.5 549.2,322.7 570.2,310.1 591.2,308.4 612.2,299.6 633.2,296.5 654.2,305.2" fill="none" stroke="#1976d2" stroke-width="3"/>
+<text x="575" y="45" fill="#1976d2" font-size="12">karte_1</text>
+<polyline points="45.0,349.1 66.0,349.6 87.0,349.6 108.0,348.7 129.0,348.3 150.0,347.9 171.0,347.9 192.0,346.8 213.1,347.7 234.1,345.7 255.1,347.6 276.1,347.0 297.1,347.7 318.1,346.4 339.1,346.0 360.1,345.3 381.1,345.1 402.1,341.2 423.1,341.9 444.1,341.7 465.1,338.0 486.1,333.1 507.2,335.9 528.2,334.4 549.2,328.9 570.2,329.7 591.2,326.5 612.2,323.1 633.2,323.3 654.2,315.4" fill="none" stroke="#388e3c" stroke-width="3"/>
+<text x="575" y="63" fill="#388e3c" font-size="12">karte_2</text>
+<polyline points="45.0,349.6 66.0,348.9 87.0,349.4 108.0,349.2 129.0,349.2 150.0,348.7 171.0,349.1 192.0,348.5 213.1,349.1 234.1,347.6 255.1,348.5 276.1,347.6 297.1,347.7 318.1,347.0 339.1,346.0 360.1,344.5 381.1,344.9 402.1,344.0 423.1,345.7 444.1,342.7 465.1,343.0 486.1,340.4 507.2,337.0 528.2,338.0 549.2,329.5 570.2,334.8 591.2,326.8 612.2,329.1 633.2,325.5 654.2,323.5" fill="none" stroke="#f57c00" stroke-width="3"/>
+<text x="575" y="81" fill="#f57c00" font-size="12">karte_3</text>
+</svg>

@@ -1,0 +1,2 @@
+v2 vs kristers    : 31W 0D 17L  (as X 22/24, as O 9/24)  score 65%  
+worst move time v2: 0.880s

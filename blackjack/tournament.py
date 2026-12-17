@@ -425,8 +425,9 @@ class BlackjackTournament:
                         second_hand["split_used"] = True
                         bot.hands.insert(hand_index + 1, second_hand)
                         hand["done"] = hand_value(hand["cards"]) >= 21 or first_card[:-1] == "A"
-                        if hand["done"]:
-                            second_hand["done"] = True
+                        second_hand["done"] = (
+                            hand_value(second_hand["cards"]) >= 21 or second_card[:-1] == "A"
+                        )
                     else:
                         hand["done"] = True
                 if hand_value(hand["cards"]) > 21:

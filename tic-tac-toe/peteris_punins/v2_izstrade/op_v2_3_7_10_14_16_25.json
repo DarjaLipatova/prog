@@ -1,0 +1,482 @@
+[
+ {
+  "op": 3,
+  "opp": "test2",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 17. g\u0101jien\u0101)",
+  "secs": 1.5
+ },
+ {
+  "op": 3,
+  "opp": "pauls",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 23. g\u0101jien\u0101)",
+  "secs": 1.6
+ },
+ {
+  "op": 3,
+  "opp": "sabine",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 23. g\u0101jien\u0101)",
+  "secs": 3.7
+ },
+ {
+  "op": 3,
+  "opp": "nikita",
+  "winner": "v2",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (O, 24. g\u0101jien\u0101)",
+  "secs": 4.1
+ },
+ {
+  "op": 3,
+  "opp": "test4",
+  "winner": "v2",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (O, 24. g\u0101jien\u0101)",
+  "secs": 6.5
+ },
+ {
+  "op": 3,
+  "opp": "test1",
+  "winner": "v2",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (O, 20. g\u0101jien\u0101)",
+  "secs": 7.4
+ },
+ {
+  "op": 3,
+  "opp": "test3",
+  "winner": "v2",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (O, 22. g\u0101jien\u0101)",
+  "secs": 11.1
+ },
+ {
+  "op": 7,
+  "opp": "nikita",
+  "winner": "v2",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (O, 24. g\u0101jien\u0101)",
+  "secs": 7.4
+ },
+ {
+  "op": 3,
+  "opp": "ervins",
+  "winner": "v2",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (O, 26. g\u0101jien\u0101)",
+  "secs": 12.5
+ },
+ {
+  "op": 7,
+  "opp": "kristers",
+  "winner": "kristers",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (X, 27. g\u0101jien\u0101)",
+  "secs": 12.0
+ },
+ {
+  "op": 7,
+  "opp": "test2",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 11. g\u0101jien\u0101)",
+  "secs": 2.5
+ },
+ {
+  "op": 7,
+  "opp": "test1",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 17. g\u0101jien\u0101)",
+  "secs": 7.4
+ },
+ {
+  "op": 7,
+  "opp": "ervins",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 25. g\u0101jien\u0101)",
+  "secs": 13.4
+ },
+ {
+  "op": 7,
+  "opp": "sabine",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 17. g\u0101jien\u0101)",
+  "secs": 4.6
+ },
+ {
+  "op": 3,
+  "opp": "peteris_old",
+  "winner": "v2",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (O, 38. g\u0101jien\u0101)",
+  "secs": 18.5
+ },
+ {
+  "op": 7,
+  "opp": "test3",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 29. g\u0101jien\u0101)",
+  "secs": 11.9
+ },
+ {
+  "op": 10,
+  "opp": "pauls",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 25. g\u0101jien\u0101)",
+  "secs": 6.5
+ },
+ {
+  "op": 3,
+  "opp": "kristers",
+  "winner": "kristers",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (X, 51. g\u0101jien\u0101)",
+  "secs": 26.9
+ },
+ {
+  "op": 10,
+  "opp": "kristers",
+  "winner": "kristers",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (O, 24. g\u0101jien\u0101)",
+  "secs": 12.5
+ },
+ {
+  "op": 10,
+  "opp": "ervins",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 23. g\u0101jien\u0101)",
+  "secs": 10.2
+ },
+ {
+  "op": 10,
+  "opp": "test2",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 15. g\u0101jien\u0101)",
+  "secs": 3.4
+ },
+ {
+  "op": 10,
+  "opp": "nikita",
+  "winner": "v2",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (O, 30. g\u0101jien\u0101)",
+  "secs": 12.3
+ },
+ {
+  "op": 10,
+  "opp": "sabine",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 15. g\u0101jien\u0101)",
+  "secs": 3.4
+ },
+ {
+  "op": 10,
+  "opp": "test1",
+  "winner": "v2",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (O, 22. g\u0101jien\u0101)",
+  "secs": 8.1
+ },
+ {
+  "op": 7,
+  "opp": "test4",
+  "winner": "v2",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (O, 36. g\u0101jien\u0101)",
+  "secs": 21.5
+ },
+ {
+  "op": 10,
+  "opp": "test4",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 15. g\u0101jien\u0101)",
+  "secs": 6.8
+ },
+ {
+  "op": 10,
+  "opp": "test3",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 23. g\u0101jien\u0101)",
+  "secs": 10.8
+ },
+ {
+  "op": 14,
+  "opp": "ervins",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 21. g\u0101jien\u0101)",
+  "secs": 9.3
+ },
+ {
+  "op": 14,
+  "opp": "test2",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 15. g\u0101jien\u0101)",
+  "secs": 4.2
+ },
+ {
+  "op": 10,
+  "opp": "peteris_old",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 27. g\u0101jien\u0101)",
+  "secs": 12.9
+ },
+ {
+  "op": 14,
+  "opp": "nikita",
+  "winner": "v2",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (O, 34. g\u0101jien\u0101)",
+  "secs": 14.8
+ },
+ {
+  "op": 14,
+  "opp": "sabine",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 15. g\u0101jien\u0101)",
+  "secs": 3.6
+ },
+ {
+  "op": 7,
+  "opp": "peteris_old",
+  "winner": "peteris_old",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (O, 54. g\u0101jien\u0101)",
+  "secs": 34.6
+ },
+ {
+  "op": 14,
+  "opp": "test1",
+  "winner": "v2",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (O, 26. g\u0101jien\u0101)",
+  "secs": 14.3
+ },
+ {
+  "op": 14,
+  "opp": "test3",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 21. g\u0101jien\u0101)",
+  "secs": 10.2
+ },
+ {
+  "op": 7,
+  "opp": "pauls",
+  "winner": "v2",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (O, 98. g\u0101jien\u0101)",
+  "secs": 45.1
+ },
+ {
+  "op": 16,
+  "opp": "ervins",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 17. g\u0101jien\u0101)",
+  "secs": 8.7
+ },
+ {
+  "op": 16,
+  "opp": "kristers",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 23. g\u0101jien\u0101)",
+  "secs": 11.2
+ },
+ {
+  "op": 16,
+  "opp": "pauls",
+  "winner": "v2",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (O, 22. g\u0101jien\u0101)",
+  "secs": 7.6
+ },
+ {
+  "op": 16,
+  "opp": "nikita",
+  "winner": "nikita",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (X, 25. g\u0101jien\u0101)",
+  "secs": 11.1
+ },
+ {
+  "op": 14,
+  "opp": "test4",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 31. g\u0101jien\u0101)",
+  "secs": 18.2
+ },
+ {
+  "op": 16,
+  "opp": "test1",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 19. g\u0101jien\u0101)",
+  "secs": 9.4
+ },
+ {
+  "op": 16,
+  "opp": "test2",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 23. g\u0101jien\u0101)",
+  "secs": 6.1
+ },
+ {
+  "op": 14,
+  "opp": "peteris_old",
+  "winner": "peteris_old",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (X, 31. g\u0101jien\u0101)",
+  "secs": 18.4
+ },
+ {
+  "op": 16,
+  "opp": "test3",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 17. g\u0101jien\u0101)",
+  "secs": 9.3
+ },
+ {
+  "op": 14,
+  "opp": "pauls",
+  "winner": "v2",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (O, 78. g\u0101jien\u0101)",
+  "secs": 33.6
+ },
+ {
+  "op": 16,
+  "opp": "sabine",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 23. g\u0101jien\u0101)",
+  "secs": 8.3
+ },
+ {
+  "op": 25,
+  "opp": "test2",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 17. g\u0101jien\u0101)",
+  "secs": 4.6
+ },
+ {
+  "op": 16,
+  "opp": "peteris_old",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 27. g\u0101jien\u0101)",
+  "secs": 12.9
+ },
+ {
+  "op": 25,
+  "opp": "ervins",
+  "winner": "v2",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (O, 18. g\u0101jien\u0101)",
+  "secs": 10.3
+ },
+ {
+  "op": 25,
+  "opp": "nikita",
+  "winner": "v2",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (O, 20. g\u0101jien\u0101)",
+  "secs": 8.9
+ },
+ {
+  "op": 16,
+  "opp": "test4",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 27. g\u0101jien\u0101)",
+  "secs": 15.8
+ },
+ {
+  "op": 14,
+  "opp": "kristers",
+  "winner": "kristers",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (O, 68. g\u0101jien\u0101)",
+  "secs": 43.5
+ },
+ {
+  "op": 25,
+  "opp": "kristers",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 27. g\u0101jien\u0101)",
+  "secs": 13.7
+ },
+ {
+  "op": 25,
+  "opp": "pauls",
+  "winner": "v2",
+  "me_color": "O",
+  "reason": "5 rind\u0101 (O, 26. g\u0101jien\u0101)",
+  "secs": 9.7
+ },
+ {
+  "op": 25,
+  "opp": "sabine",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 17. g\u0101jien\u0101)",
+  "secs": 3.9
+ },
+ {
+  "op": 25,
+  "opp": "test1",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 19. g\u0101jien\u0101)",
+  "secs": 9.7
+ },
+ {
+  "op": 25,
+  "opp": "peteris_old",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 27. g\u0101jien\u0101)",
+  "secs": 9.6
+ },
+ {
+  "op": 25,
+  "opp": "test4",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 23. g\u0101jien\u0101)",
+  "secs": 10.5
+ },
+ {
+  "op": 25,
+  "opp": "test3",
+  "winner": "v2",
+  "me_color": "X",
+  "reason": "5 rind\u0101 (X, 37. g\u0101jien\u0101)",
+  "secs": 15.4
+ }
+]

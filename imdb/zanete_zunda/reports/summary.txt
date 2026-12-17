@@ -1,0 +1,5 @@
+Baseline test Accuracy: 88.97%
+Baseline test F1: 89.00%
+Labakais modelis: Tuned LR
+Final test Accuracy: 90.55%
+Final test F1: 90.56%
