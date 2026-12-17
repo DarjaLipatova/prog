@@ -1,0 +1,266 @@
+
+    <!DOCTYPE html>
+    <html lang="lv">
+    <head>
+        <meta charset="utf-8">
+        <title>QUEEN Z Snake Report</title>
+        <style>
+            body {
+                background: #FFF0F5;
+                font-family: Arial, sans-serif;
+                max-width: 1150px;
+                margin: 30px auto;
+                padding: 20px;
+                color: #333;
+            }
+
+            h1, h2 {
+                color: #B83E77;
+            }
+
+            header {
+                text-align: center;
+                padding: 30px;
+            }
+
+            section, nav {
+                background: white;
+                padding: 25px;
+                border-radius: 16px;
+                margin-bottom: 20px;
+            }
+
+            p {
+                line-height: 1.6;
+            }
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+
+            table {
+                border-collapse: collapse;
+                width: 100%;
+            }
+
+            th, td {
+                padding: 12px;
+                border-bottom: 1px solid #E5A5BF;
+                text-align: left;
+            }
+
+            th {
+                background: #FCE4EE;
+            }
+
+            a {
+                color: #B83E77;
+            }
+
+            .metrics {
+                display: flex;
+                gap: 15px;
+                flex-wrap: wrap;
+                margin-bottom: 20px;
+            }
+
+            .metric {
+                flex: 1;
+                background: white;
+                padding: 20px;
+                border-radius: 15px;
+                text-align: center;
+            }
+
+            .metric strong {
+                display: block;
+                color: #B83E77;
+                font-size: 30px;
+                margin-top: 10px;
+            }
+
+            footer {
+                color: #B83E77;
+                text-align: center;
+                padding: 20px;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <header>
+            <h1>♛ QUEEN Z SNAKE</h1>
+            <h2>REINFORCEMENT LEARNING | Q-LEARNING</h2>
+            <p>Žanete Zunda | Latvijas Universitāte</p>
+        </header>
+
+        <div class="metrics">
+
+            <div class="metric">
+                TRENIŅA SPĒLES
+                <strong>24000</strong>
+            </div>
+
+            <div class="metric">
+                TURNĪRA KARŠU VIDĒJAIS
+                <strong>13.73</strong>
+            </div>
+
+            <div class="metric">
+                SAVA KARTE
+                <strong>7.75</strong>
+            </div>
+
+        </div>
+
+        <section>
+            <h2>Labākais aģents</h2>
+
+            <p>Baseline</p>
+
+            <p>
+                Modelis izvēlēts pēc validācijas
+                spēlēm ar sēklām 62–71.
+                Gala testa spēlēm izmantotas
+                sēklas 42–61.
+            </p>
+
+            <p>
+                Individuālā karte nav izmantota
+                ne apmācībā, ne modeļa izvēlē.
+            </p>
+        </section>
+
+        <nav>
+            <h2>Satura rādītājs</h2>
+
+            <ol>
+                <li><a href="#fig1">Mācīšanās līknes</a></li><li><a href="#fig2">Pirms un pēc apmācības</a></li><li><a href="#fig3">Aģentu salīdzinājums</a></li><li><a href="#fig4">Nāves iemesli</a></li><li><a href="#fig5">Nāves vietu siltumkarte</a></li>
+            </ol>
+        </nav>
+
+        <section>
+            <h2>Eksperimentu tabula</h2>
+
+            <table>
+                <tr>
+                    <th>Modelis</th>
+                    <th>Alpha</th>
+                    <th>Gamma</th>
+                    <th>Epsilon decay</th>
+                    <th>Pazīmes</th>
+                    <th>Karšu skaits</th>
+                    <th>Validācijas vidējais</th>
+                </tr>
+
+                <tr><td>Baseline</td><td>0.1</td><td>0.9</td><td>0.997</td><td>basic</td><td>1</td><td>15.23</td></tr><tr><td>Tuned parameters</td><td>0.15</td><td>0.97</td><td>0.999</td><td>basic</td><td>1</td><td>11.53</td></tr><tr><td>Extended features</td><td>0.15</td><td>0.97</td><td>0.999</td><td>extended</td><td>1</td><td>7.07</td></tr><tr><td>Multi-map training</td><td>0.15</td><td>0.97</td><td>0.999</td><td>extended</td><td>5</td><td>8.13</td></tr>
+
+            </table>
+
+            <p>
+                Katram modelim izmantotas
+                6000 apmācības spēles.
+                Mācīšanās līknes skatīt 1. att.
+                Attīstības piemērus skatīt 2. att.
+            </p>
+        </section>
+
+        <section>
+            <h2>Gala testa rezultāti</h2>
+
+            <table>
+                <tr>
+                    <th>Karte</th>
+                    <th>Random</th>
+                    <th>Baseline</th>
+                    <th>Labākais</th>
+                </tr>
+
+                <tr><td>karte_1</td><td>0.00</td><td>23.65</td><td>23.65</td></tr><tr><td>karte_2</td><td>0.00</td><td>10.60</td><td>10.60</td></tr><tr><td>karte_3</td><td>0.05</td><td>6.95</td><td>6.95</td></tr><tr><td>karte_4</td><td>0.15</td><td>2.35</td><td>2.35</td></tr><tr><td>karte_5</td><td>0.00</td><td>1.00</td><td>1.00</td></tr><tr><td>Sava karte</td><td>0.00</td><td>7.75</td><td>7.75</td></tr>
+
+            </table>
+
+            <p>
+                Vidējais ābolu skaits
+                20 testa spēlēs katrā kartē.
+                Salīdzinājumu skatīt 3. att.
+            </p>
+        </section>
+
+        
+        <section id="fig1">
+            <h2>1. Mācīšanās līknes</h2>
+            <img src="learning_curves.png" alt="Mācīšanās līknes">
+            <p>
+                1. att.
+                Labākā aģenta vidējais rezultāts pirmajās 100 spēlēs bija 0.07, bet pēdējās 100 spēlēs — 12.88 āboli.
+            </p>
+        </section>
+        
+        <section id="fig2">
+            <h2>2. Pirms un pēc apmācības</h2>
+            <img src="before_after.png" alt="Pirms un pēc apmācības">
+            <p>
+                2. att.
+                Pēc 10, 100 un 1000 treniņa spēlēm vienā demonstrācijas spēlē iegūti attiecīgi 1, 2 un 23 āboli. Visām trim pārbaudēm ir viena sēkla.
+            </p>
+        </section>
+        
+        <section id="fig3">
+            <h2>3. Aģentu salīdzinājums</h2>
+            <img src="comparison.png" alt="Aģentu salīdzinājums">
+            <p>
+                3. att.
+                Nejaušā aģenta vidējais rezultāts visās kartēs ir 0.03, bāzes aģentam 8.72, labākajam aģentam 8.72 āboli.
+            </p>
+        </section>
+        
+        <section id="fig4">
+            <h2>4. Nāves iemesli</h2>
+            <img src="death_reasons.png" alt="Nāves iemesli">
+            <p>
+                4. att.
+                Labākā aģenta biežākais nāves iemesls: Riņķošana. Riņķošana nozīmē, ka pārsniegts atļautais soļu skaits bez ābola.
+            </p>
+        </section>
+        
+        <section id="fig5">
+            <h2>5. Nāves vietu siltumkarte</h2>
+            <img src="heatmap.png" alt="Nāves vietu siltumkarte">
+            <p>
+                5. att.
+                Krāsainie lauciņi parāda čūskas galvas pēdējās derīgās pozīcijas pirms nāves. Tumši rozā lauciņi ir kartes sienas.
+            </p>
+        </section>
+        
+
+        <section>
+            <h2>Secinājumi</h2>
+
+            <p>Bāzes aģenta rezultāts kartē Nr. 1 ir 23.65, bet kartēs Nr. 2 un Nr. 3 vidēji 8.78 āboli. Ar pamata pazīmēm nepietiek, lai pilnībā raksturotu sienas un koridorus.</p>
+
+            <p>Iepriekš neredzētajā individuālajā kartē labākais aģents apēda vidēji 7.75 ābolus, savukārt nejaušais aģents — 0.00.</p>
+
+            <p>
+                Nāves iemesli un problemātiskās
+                vietas redzamas 4. un 5. att.
+            </p>
+
+            <p>
+                Aģents nav izmantojis BFS vai
+                citu gatavu ceļa meklēšanas
+                algoritmu. Gājieni izvēlēti
+                pēc apmācītās Q tabulas.
+            </p>
+
+        </section>
+
+        <footer>
+            Designed by Žanete Zunda ♡
+        </footer>
+
+    </body>
+    </html>
+    
