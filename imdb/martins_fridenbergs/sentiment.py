@@ -11,6 +11,7 @@
 #   LogisticRegression iemācās katram vārdam "svaru": + nozīmē pozitīvs, - negatīvs.
 
 import os
+import random
 import re
 import sys
 
@@ -52,6 +53,14 @@ for text in train_raw:
 test_x = []
 for text in test_raw:
     test_x.append(clean(text))
+
+# Apskatām 3 nejaušas treniņa atsauksmes: kā izskatās pirms un pēc attīrīšanas.
+random.seed(42)
+for i in random.sample(range(len(train_raw)), 3):
+    print("\nAtzīme:", train_y[i], "(1 = pozitīva, 0 = negatīva)")
+    print("  Pirms:", train_raw[i][:200])
+    print("  Pēc:  ", train_x[i][:200])
+print()
 
 
 # ---------------------------------------------------------------

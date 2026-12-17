@@ -69,6 +69,17 @@ plt.xlabel("Klase")
 plt.ylabel("Attēli treniņā")
 save("1_classes.png")
 
+# Pa vienai zīmei no katras klases (no testa kopas, jo tā jau ir ielādēta).
+fig, axes = plt.subplots(5, 9, figsize=(13, 8))
+for k in range(45):
+    ax = axes.flat[k]
+    ax.axis("off")
+    if k < 43:
+        first = np.where(y_test == k)[0][0]    # pirmais attēls ar klasi k
+        ax.imshow(x_test[first].transpose(1, 2, 0))
+        ax.set_title(str(k), fontsize=8)
+save("0_examples.png")
+
 
 # ---------------------------------------------------------------
 # 3. 2. attēls: treniņa līknes
@@ -89,9 +100,10 @@ left.plot(epochs, history["val_loss"], "o-", label="validācijas loss")
 left.axvline(overfit, color="red", linestyle="--", label="sākas pārmācīšanās")
 left.set_xlabel("Epoha")
 left.legend()
+right.plot(epochs, history["train_acc"], "k--", label="treniņa acc (" + best["name"] + ")")
 for e in results["experiments"]:
     right.plot(epochs, e["history"]["val_acc"], "o-", label=e["name"])
-right.set_title("Validācijas accuracy")
+right.set_title("Accuracy (validācija visiem eksperimentiem)")
 right.set_xlabel("Epoha")
 right.legend()
 save("2_curves.png")
@@ -190,14 +202,15 @@ save("6_errors.png")
 # 8. HTML atskaite
 # ---------------------------------------------------------------
 figures = [
-    ("1_classes.png", "Klašu lielums", "Klases ir nelīdzsvarotas (1. att.), tāpēc skatāmies arī macro F1."),
+    ("0_examples.png", "Zīmju piemēri", "Pa vienai zīmei no katras no 43 klasēm (1. att.); daudzas ir tumšas vai mazas."),
+    ("1_classes.png", "Klašu lielums", "Klases ir nelīdzsvarotas (2. att.), tāpēc skatāmies arī macro F1."),
     ("2_curves.png", "Treniņa līknes",
-     "Validācijas loss mazākais ir " + str(overfit) + ". epohā, pēc tās sākas pārmācīšanās (2. att.)."),
-    ("3_grid.png", "Zīmju minēšana", "Arī tumšas un mazas zīmes lielākoties atpazītas (3. att.)."),
-    ("4_confusion.png", "Kļūdu matrica", "Gandrīz viss ir uz diagonāles; biežāk jauktie pāri ir sarakstā (4. att.)."),
+     "Validācijas loss mazākais ir " + str(overfit) + ". epohā, pēc tās sākas pārmācīšanās (3. att.)."),
+    ("3_grid.png", "Zīmju minēšana", "Arī tumšas un mazas zīmes lielākoties atpazītas (4. att.)."),
+    ("4_confusion.png", "Kļūdu matrica", "Gandrīz viss ir uz diagonāles; biežāk jauktie pāri ir sarakstā (5. att.)."),
     ("5_feature_maps.png", "Filtru redze",
-     "Daži filtri reaģē uz sarkano malu, citi uz balto fonu vai burtiem (5. att.)."),
-    ("6_errors.png", "3 drošākās kļūdas", "Kļūdas ir ļoti tumšos vai izplūdušos attēlos (6. att.)."),
+     "Daži filtri reaģē uz sarkano malu, citi uz balto fonu vai burtiem (6. att.)."),
+    ("6_errors.png", "3 drošākās kļūdas", "Kļūdas ir ļoti tumšos vai izplūdušos attēlos (7. att.)."),
 ]
 
 html = '<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8"><title>Ceļa zīmes</title></head>\n'
