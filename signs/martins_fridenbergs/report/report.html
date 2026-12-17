@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8"><title>Ceļa zīmes</title></head>
+<body style="font-family:sans-serif; max-width:1000px; margin:auto">
+<h1>Ceļa zīmju atpazīšana (GTSRB)</h1>
+<p><b>Testa accuracy: 98.0%, macro F1: 0.977</b> (modelis: D. + augmentācija)</p>
+<h2>Saturs</h2><ol>
+<li><a href="#f1">Klašu lielums</a></li>
+<li><a href="#f2">Treniņa līknes</a></li>
+<li><a href="#f3">Zīmju minēšana</a></li>
+<li><a href="#f4">Kļūdu matrica</a></li>
+<li><a href="#f5">Filtru redze</a></li>
+<li><a href="#f6">3 drošākās kļūdas</a></li>
+</ol>
+<h2>Eksperimenti</h2><table border='1' cellpadding='4'><tr><th>Eksperiments</th><th>Val acc</th></tr>
+<tr><td>A. Bāzes CNN</td><td>0.9328</td></tr>
+<tr><td>B. + BatchNorm</td><td>0.9783</td></tr>
+<tr><td>C. + Dropout 0,5</td><td>0.9812</td></tr>
+<tr><td>D. + augmentācija</td><td>0.9838</td></tr>
+</table>
+<h2>Biežāk sajauktās zīmes</h2><ul>
+<li>120 km/h → 80 km/h: 25 reizes</li>
+<li>100 km/h → 120 km/h: 24 reizes</li>
+<li>Bīstami pagriezieni → Citas briesmas: 17 reizes</li>
+<li>Iebraukt aizliegts → STOP: 15 reizes</li>
+<li>Galvenais ceļš → Dodiet ceļu: 14 reizes</li>
+</ul>
+<h2 id="f1">1. att. Klašu lielums</h2>
+<img src="1_classes.png" style="max-width:100%">
+<p>Klases ir nelīdzsvarotas (1. att.), tāpēc skatāmies arī macro F1.</p>
+<h2 id="f2">2. att. Treniņa līknes</h2>
+<img src="2_curves.png" style="max-width:100%">
+<p>Validācijas loss mazākais ir 9. epohā, pēc tās sākas pārmācīšanās (2. att.).</p>
+<h2 id="f3">3. att. Zīmju minēšana</h2>
+<img src="3_grid.png" style="max-width:100%">
+<p>Arī tumšas un mazas zīmes lielākoties atpazītas (3. att.).</p>
+<h2 id="f4">4. att. Kļūdu matrica</h2>
+<img src="4_confusion.png" style="max-width:100%">
+<p>Gandrīz viss ir uz diagonāles; biežāk jauktie pāri ir sarakstā (4. att.).</p>
+<h2 id="f5">5. att. Filtru redze</h2>
+<img src="5_feature_maps.png" style="max-width:100%">
+<p>Daži filtri reaģē uz sarkano malu, citi uz balto fonu vai burtiem (5. att.).</p>
+<h2 id="f6">6. att. 3 drošākās kļūdas</h2>
+<img src="6_errors.png" style="max-width:100%">
+<p>Kļūdas ir ļoti tumšos vai izplūdušos attēlos (6. att.).</p>
+</body></html>
