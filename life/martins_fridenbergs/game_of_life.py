@@ -2,9 +2,10 @@
 #
 # Palaišana: python game_of_life.py
 #
-# Noteikumi:
+# Noteikumi (Conway):
 #   - dzīva šūna ar 2 vai 3 dzīviem kaimiņiem paliek dzīva, citādi nomirst;
 #   - tukša šūna ar tieši 3 dzīviem kaimiņiem piedzimst.
+# Izvēlnē var izvēlēties arī citus variantus (HighLife, Seeds, Day & Night).
 #
 # Vadība: kreisā peles poga uzzīmē šūnu, labā poga izdzēš.
 
@@ -17,6 +18,17 @@ import tkinter as tk
 ROWS = 40   # cik rindu
 COLS = 60   # cik kolonnu
 SIZE = 14   # vienas šūnas izmērs pikseļos
+
+# Noteikumu varianti. Pierakstā "B3/S23":
+#   B (born)    - ar cik kaimiņiem TUKŠA šūna piedzimst;
+#   S (survive) - ar cik kaimiņiem DZĪVA šūna izdzīvo.
+# Katram variantam: nosaukums -> (piedzimst, izdzīvo).
+RULES = {
+    "Conway (B3/S23)": ([3], [2, 3]),                        # klasiskā dzīves spēle
+    "HighLife (B36/S23)": ([3, 6], [2, 3]),                  # ir figūra, kas pati sevi kopē
+    "Seeds (B2/S)": ([2], []),                               # neviena šūna neizdzīvo, raksts "eksplodē"
+    "Day & Night (B3678/S34678)": ([3, 6, 7, 8], [3, 4, 6, 7, 8]),   # dzīvās un tukšās uzvedas līdzīgi
+}
 
 
 # ---------------------------------------------------------------
@@ -64,17 +76,20 @@ def count_neighbors(r, c):
 # ---------------------------------------------------------------
 def next_generation():
     global grid                    # mainīsim mainīgo, kas ir ārpus funkcijas
+    born, survive = RULES[rule_choice.get()]   # izvēlētā varianta skaitļu saraksti
     new_grid = make_empty_grid()
     for r in range(ROWS):
         for c in range(COLS):
             n = count_neighbors(r, c)
             if grid[r][c] == 1:
-                # dzīva šūna izdzīvo ar 2 vai 3 kaimiņiem
-                if n == 2 or n == 3:
+                # dzīva šūna izdzīvo, ja kaimiņu skaits ir sarakstā survive
+                # (Conway: 2 vai 3)
+                if n in survive:
                     new_grid[r][c] = 1
             else:
-                # tukša šūna piedzimst ar tieši 3 kaimiņiem
-                if n == 3:
+                # tukša šūna piedzimst, ja kaimiņu skaits ir sarakstā born
+                # (Conway: tieši 3)
+                if n in born:
                     new_grid[r][c] = 1
     grid = new_grid
 
@@ -185,6 +200,13 @@ tk.Button(bar, text="Notīrīt", command=clear).pack(side="left")
 speed = tk.Scale(bar, from_=1, to=30, orient="horizontal", label="Ātrums")
 speed.set(10)
 speed.pack(side="left")
+
+# Izvēlne ar noteikumu variantiem (nosaukumi ņemti no RULES).
+rule_choice = tk.StringVar(value="Conway (B3/S23)")
+rule_names = []
+for name in RULES:
+    rule_names.append(name)
+tk.OptionMenu(bar, rule_choice, *rule_names).pack(side="left")   # * = katrs nosaukums kā atsevišķa izvēle
 
 info = tk.Label(bar)
 info.pack(side="left")
