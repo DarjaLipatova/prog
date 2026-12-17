@@ -1,0 +1,52 @@
+
+    <!DOCTYPE html>
+    <html lang="lv">
+    <head>
+    <meta charset="UTF-8">
+    <title>GTSRB - Raivo Nerets</title>
+
+    <style>
+    body {
+        max-width: 1000px;
+        margin: auto;
+        padding: 30px;
+        font-family: Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        color: #15304a;
+        background: #f3f6fa;
+    }
+
+    h1 {
+        color: #173c60;
+    }
+
+    h2 {
+        border-bottom: 3px solid #148c89;
+        padding-bottom: 8px;
+        margin-top: 40px;
+    }
+
+    img {
+        width: 100%;
+        border-radius: 12px;
+        background: white;
+        box-shadow: 0 3px 14px #00000015;
+    }
+
+    a {
+        color: #087c79;
+    }
+
+    .result {
+        padding: 20px;
+        border-radius: 12px;
+        background: #123952;
+        color: white;
+        font-size: 20px;
+    }
+
+    </style>
+    </head>
+    <body>
+    <h1>Raivo Nerets — GTSRB</h1><p>Ceļa zīmju atpazīšana ar konvolūcijas neironu tīklu</p><div class="result">+ Augmentācija, 18. epoha. Testa Accuracy 99.31%, macro F1 0.9910.</div><h2>Satura rādītājs</h2><a href="#f1">1. 43 klases</a><br><a href="#f2">2. Klašu sadalījums</a><br><a href="#f3">3. Bāze</a><br><a href="#f4">4. + BatchNorm</a><br><a href="#f5">5. + Dropout</a><br><a href="#f6">6. + Augmentācija</a><br><a href="#f7">7. Kļūdu matrica</a><br><a href="#f8">8. Testa prognozes</a><br><a href="#f9">9. Pirmā slāņa filtri</a><br><h2 id="f1">1. att. 43 klases</h2><img src="fig1.png" alt="43 klases"><p>Vienas klases attēli var atšķirties ar fonu un apgaismojumu. (skat. 1. att.)</p><h2 id="f2">2. att. Klašu sadalījums</h2><img src="fig2.png" alt="Klašu sadalījums"><p>Klasē ir no 210 līdz 2250 attēliem. Macro F1 katrai klasei piešķir vienādu svaru. (skat. 2. att.)</p><h2 id="f3">3. att. Bāze</h2><img src="fig3.png" alt="Bāze"><p>Labākā validācija 96.48% 9. epohā. Iespējama pārmācīšanās no 9. epohas. (skat. 3. att.)</p><h2 id="f4">4. att. + BatchNorm</h2><img src="fig4.png" alt="+ BatchNorm"><p>Labākā validācija 97.87% 19. epohā. Iespējama pārmācīšanās no 2. epohas. (skat. 4. att.)</p><h2 id="f5">5. att. + Dropout</h2><img src="fig5.png" alt="+ Dropout"><p>Labākā validācija 98.53% 20. epohā. Iespējama pārmācīšanās no 4. epohas. (skat. 5. att.)</p><h2 id="f6">6. att. + Augmentācija</h2><img src="fig6.png" alt="+ Augmentācija"><p>Labākā validācija 98.71% 18. epohā. Iespējama pārmācīšanās no 11. epohas. (skat. 6. att.)</p><h2 id="f7">7. att. Kļūdu matrica</h2><img src="fig7.png" alt="Kļūdu matrica"><p>Biežāk jauktas 100 km/h un 120 km/h (13 reizes). Krāsu intensitāte ir logaritmiska. (skat. 7. att.)</p><h2 id="f8">8. att. Testa prognozes</h2><img src="fig8.png" alt="Testa prognozes"><p>Augšā ir patiesā klase, zem attēla divi minējumi. Iekļauti tumši kadri, vāji konturēti attēli un izteiktas diagonāles. (skat. 8. att.)</p><h2 id="f9">9. att. Pirmā slāņa filtri</h2><img src="fig9.png" alt="Pirmā slāņa filtri"><p>Pie katra filtra norādīta stiprākā saistība ar vienu no četrām attēla pazīmēm. Tā raksturo šo piemēru. (skat. 9. att.)</p><h2>Kļūdu analīze (skat. 8. att.)</h2><p>Test/02054.png — Citas briesmas → Luksofors (100.000%). Iespējamais iemesls — mazs sākotnējais attēls.</p><p>Test/05268.png — Citas briesmas → Luksofors (99.998%). Iespējamais iemesls — pēc samazināšanas līdz 32×32 var zust atšķirīgas detaļas.</p><p>Test/02494.png — 50 km/h → 30 km/h (99.989%). Iespējamais iemesls — zems gaišums (47/255), vāji izteiktas malas, līdzīgi ātruma zīmju cipari.</p></body></html>
