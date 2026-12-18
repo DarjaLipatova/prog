@@ -1,0 +1,7 @@
+datasets
+matplotlib
+numpy
+pandas
+pyarrow
+seaborn
+scikit-learn
