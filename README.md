@@ -12,19 +12,22 @@ Jautājumi aizstāvēšanai un piezīmes ir sadaļā [Vērtējumi](#vērtējumi)
 | [Daniels](#daniels) | X | 1,0 | 1,0 | 1,0 | 1,0 | 0,6 | 0,8 | **5,4** |
 | [Darja](#darja) | X | 0,9 | 0,8 | 1,0 | 0,8 | – | – | **3,5** |
 | [Eduards](#eduards) | X | 1,0 | 0,9 | 1,0 | 1,0 | 1,0 | – | **4,9** |
-| [Emīls](#emīls) | X | 0,7 | 1,0 | 1,0 | 1,0 | 0,9 | – | **4,6** |
-| [Enia](#enia) | – | 0,9 | – | – | – | – | – | **0,9** |
+| [Emīls](#emīls) | X | 0,7 | 1,0 | 1,0 | 1,0 | 0,9 | X | **4,6** |
+| [Enia](#enia) | – | 0,9 | X | X | X | X | – | **0,9** |
 | [Enrijs](#enrijs) | X | 0,7 | 0,9 | 1,0 | 0,9 | – | – | **3,5** |
 | [Ervīns](#ervīns) | – | 0,8 | 0,9 | 1,0 | – | – | 0,9 | **3,6** |
 | [Gundars](#gundars) | – | 1,0 | 0,9 | 1,0 | 0,9 | 1,0 | 1,0 | **5,8** |
 | [Kristers](#kristers) | X | 0,6 | 0,9 | 1,0 | 1,0 | 1,0 | 1,0 | **5,5** |
-| [Martins](#martins) | X | 1,0 | 1,0 | 1,0 | 0,9 | 1,0 | 1,0 | **5,9** |
+| [Martins V.](#martins-v) | X | 1,0 | 1,0 | 1,0 | 0,9 | 1,0 | 1,0 | **5,9** |
+| [Matīss](https://github.com/mxatiss) | X | X | X | X | X | X | X | – |
+| [Mārtiņš F.](https://github.com/Kartufelis) | X | X | X | X | X | X | X | – |
 | [Nikita](#nikita) | – | 0,8 | 1,0 | 1,0 | 1,0 | 0,9 | 1,0 | **5,7** |
 | [Pauls](#pauls) | – | 0,7 | 1,0 | 1,0 | 0,8 | 0,8 | 0,7 | **5,0** |
 | [Pēteris](#pēteris) | X | 0,7 | 0,9 | 1,0 | 0,9 | 1,0 | 1,0 | **5,5** |
+| [Raivo](https://github.com/raivonerets) | X | X | – | X | X | X | – | – |
 | [Sabīne](#sabīne) | – | 0,7 | 1,0 | 1,0 | – | – | – | **2,7** |
 | [Valters](#valters) | X | 0,7 | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | **5,7** |
-| [Žanete](#žanete) | – | 0,8 | – | – | – | – | – | **0,8** |
+| [Žanete](#žanete) | – | 0,8 | X | X | X | X | X | **0,8** |
 
 Ja tavs darbs ir gatavs, bet tabulā nav atzīmēts, iesūti to ar Pull Request.
 
@@ -578,7 +581,7 @@ Jautājumi:
 4. Kāpēc labāko izvēlējies pēc sēklām 200–219, lai gan turnīra sēklās atalgojuma palīgs būtu labāks?
 5. Kāpēc Q tabula nederētu, ja stāvoklis būtu viss laukums?
 
-### Martins
+### Martins V.
 
 **Labirints: 1,0**
 
