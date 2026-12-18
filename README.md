@@ -14,8 +14,8 @@ Jautājumi aizstāvēšanai un piezīmes ir sadaļā [Vērtējumi](#vērtējumi)
 | [Darja](#darja) | X | 0,9 | 0,8 | 1,0 | 0,8 | – | – | **3,5** |
 | [Eduards](#eduards) | X | 1,0 | 0,9 | 1,0 | 1,0 | 1,0 | – | **4,9** |
 | [Emīls](#emīls) | X | 0,7 | 1,0 | 1,0 | 1,0 | 0,9 | <kbd>1,0</kbd> | **5,6** |
-| [Enia](#enia) | – | 0,9 | <kbd>1,0</kbd> | <kbd>1,0</kbd> | <kbd>0,9</kbd> | <kbd>0,9</kbd> | – | **4,7** |
-| [Enrijs](#enrijs) | X | <kbd>0,7</kbd> | 0,9 | 1,0 | 0,9 | – | – | **3,5** |
+| [Enia](#enia) | – | 0,9 | <kbd>1,0</kbd> | <kbd>1,0</kbd> | <kbd>0,9</kbd> | <kbd>0,9</kbd> | 1,0 | **5,7** |
+| [Enrijs](#enrijs) | X | <kbd>0,7</kbd> | 0,9 | 1,0 | 0,9 | 0,9 | 1,0 | **5,4** |
 | [Ervīns](#ervīns) | – | 0,8 | 0,9 | 1,0 | – | – | 0,9 | **3,6** |
 | [Gundars](#gundars) | – | 1,0 | 0,9 | 1,0 | 0,9 | 1,0 | 1,0 | **5,8** |
 | [Kristers](#kristers) | X | 0,6 | 0,9 | 1,0 | 1,0 | 1,0 | 1,0 | **5,5** |
@@ -25,8 +25,8 @@ Jautājumi aizstāvēšanai un piezīmes ir sadaļā [Vērtējumi](#vērtējumi)
 | [Nikita](#nikita) | – | 0,8 | 1,0 | 1,0 | 1,0 | 0,9 | 1,0 | **5,7** |
 | [Pauls](#pauls) | – | 0,7 | 1,0 | 1,0 | 0,8 | <kbd>0,8</kbd> | 0,7 | **5,0** |
 | [Pēteris](#pēteris) | X | 0,7 | 0,9 | 1,0 | 0,9 | 1,0 | 1,0 | **5,5** |
-| [Raivo](#raivo) | <kbd>X</kbd> | <kbd>1,0</kbd> | – | <kbd>1,0</kbd> | <kbd>0,8</kbd> | <kbd>0,8</kbd> | – | **3,6** |
-| [Sabīne](#sabīne) | – | 0,7 | 1,0 | 1,0 | – | – | – | **2,7** |
+| [Raivo](#raivo) | <kbd>X</kbd> | <kbd>1,0</kbd> | 1,0 | <kbd>1,0</kbd> | <kbd>0,8</kbd> | <kbd>0,8</kbd> | 1,0 | **5,6** |
+| [Sabīne](#sabīne) | – | 0,7 | 1,0 | 1,0 | 0,8 | 0,7 | 1,0 | **5,2** |
 | [Valters](#valters) | X | 0,7 | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | **5,7** |
 | [Žanete](#žanete) | – | 0,8 | <kbd>1,0</kbd> | <kbd>1,0</kbd> | <kbd>0,8</kbd> | <kbd>1,0</kbd> | <kbd>1,0</kbd> | **5,6** |
 
@@ -424,6 +424,16 @@ Jautājumi:
 4. Kāpēc `baseline` sasniedza tikai 41 % val., bet labākais variants 99 %? Vai salīdzinājums ir godīgs?
 5. Ko dara „spatial” daļa tavā labākajā modelī?
 
+**Čūska: 1,0**
+
+Jautājumi:
+
+1. Ko nozīmē katrs loceklis Q atjaunošanas formulā?
+2. Kāpēc bāzes aģents kartēs ar sienām spēlē sliktāk?
+3. Kāpēc attāluma pazīmes pasliktināja rezultātu (8,58 → 4,54)?
+4. Kas ir potenciāla atalgojums, un kāpēc tas nemaina labāko stratēģiju?
+5. Kāpēc Q tabula nederētu, ja stāvoklis būtu viss laukums?
+
 ### Enrijs
 
 **Labirints: 0,7**
@@ -465,6 +475,26 @@ Jautājumi:
 3. Kā tavs kods izvēlas kļūdas „iemeslu”? Vai tas der katrai atsauksmei?
 4. Kāpēc stop-vārdu izmešana rezultātu pasliktināja?
 5. Kāpēc LinearSVC nedod `predict_proba`?
+
+**Ceļa zīmes: 0,9**
+
+Jautājumi:
+
+1. Ko dara konvolūcijas slānis? Ko redzi savās *feature maps*?
+2. Kāpēc treniņu un validāciju nedrīkst dalīt nejauši pa attēliem?
+3. Kāpēc ar *accuracy* vien nepietiek? Kura klase tev ir vājākā pēc F1?
+4. Kāpēc augmentācijā nelieto spoguļošanu?
+5. Ko dod klašu svari, ja klases nav līdzsvarotas?
+
+**Čūska: 1,0**
+
+Jautājumi:
+
+1. Ko nozīmē katrs loceklis Q atjaunošanas formulā?
+2. Tava strupceļa pazīme saskaita brīvās šūnas. Kāpēc tā nav ceļa meklēšana?
+3. Kāpēc treniņš 5 kartēs bez jaunām pazīmēm pasliktināja karte_1 (25,1 → 14,8)?
+4. Kāpēc mazāks α un vairāk spēļu karte_2 uzlaboja no 12,8 līdz 38,4?
+5. Turnīrā karte_2 ir 34,9, README 38,4. Kāpēc atšķiras?
 
 ### Ervīns
 
@@ -1003,6 +1033,16 @@ Jautājumi:
 3. Kā `maps()` nosaka, no kuras mapes meklēt kartes?
 4. Kā tavs ģenerators nodrošina, ka no A var nonākt līdz B?
 
+**Tic-Tac-Toe: 1,0**
+
+Jautājumi:
+
+1. Kā strādā alfa-beta nogriešana negamax formā?
+2. Kāpēc iteratīvā padziļināšana palīdz ievērot laiku?
+3. Kāpēc laukumu glabā kā baitu virkni ar malām, un ko nozīmē `DIR = (1, 24, 25, 26)`?
+4. Ko dod `hints`: kāpēc iepriekšējās iterācijas labāko gājienu pārbauda pirmo?
+5. Laika budžets ir 0,48 s. Kas notiktu uz lēnāka datora, un kā to padarīt drošāku?
+
 **Blackjack: 1,0**
 
 Jautājumi:
@@ -1028,6 +1068,16 @@ Jautājumi:
 2. Kāpēc treniņu un validāciju nedrīkst dalīt nejauši pa attēliem?
 3. Kurā epohā bāzes modelim sākās pārmācīšanās, un pēc kā to redzi līknēs?
 4. Kāpēc 100 km/h un 120 km/h jaucas visbiežāk?
+
+**Čūska: 1,0**
+
+Jautājumi:
+
+1. Ko nozīmē katrs loceklis Q atjaunošanas formulā?
+2. Kas notiek, ja ε visu laiku ir 0? Ja tas visu laiku ir 1?
+3. Kāpēc briesmas divu soļu attālumā deva lielāko pieaugumu (12,61 → 17,36)?
+4. Kāpēc treniņš trīs kartēs ar bāzes pazīmēm pasliktināja validāciju (15,36 → 11,67)?
+5. Kāpēc papildu atalgojums par tuvošanos ābolam pasliktināja rezultātu?
 
 ### Sabīne
 
@@ -1060,6 +1110,34 @@ Jautājumi:
 3. Kāpēc tavs bots neizmanto `history`? Kā to varētu izmantot?
 4. Kāpēc likme vienmēr 10? Vai ar to var uzvarēt turnīrā?
 5. Kas ir mīksta roka, un kā tavs `hand_value` to apstrādā?
+
+**IMDB: 0,8**
+
+Jautājumi:
+
+1. Kā `TfidfVectorizer` pārvērš atsauksmi skaitļos? Kāpēc vektors ir „retināts”?
+2. Kāpēc Naive Bayes bija vājāks par loģistisko regresiju? Ko nozīmē „naivais” pieņēmums?
+3. Eksperimentus salīdzini testa kopā, bet C izvēlies validācijā. Kāpēc testa kopu nevajag lietot izvēlei?
+4. Pārliecinātākās kļūdas ir ar uzslavām pilnas atsauksmes, kas datos atzīmētas kā negatīvas. Ko tas saka par datiem?
+
+**Ceļa zīmes: 0,7**
+
+Jautājumi:
+
+1. Ko dara konvolūcijas slānis? Ko redzi savās *feature maps*?
+2. Kāpēc treniņu un validāciju nedrīkst dalīt nejauši pa attēliem?
+3. Kāpēc `live.py` izmanto tikai katru 8. treniņa attēlu un 3 epohas?
+4. Ko tu sagaidi no `Roi` izgriešanas, un kāpēc?
+
+**Čūska: 1,0**
+
+Jautājumi:
+
+1. Ko nozīmē katrs loceklis Q atjaunošanas formulā?
+2. Kas notiek, ja ε visu laiku ir 0? Ja tas visu laiku ir 1?
+3. Kāpēc bāzes aģents kartēs ar sienām spēlē sliktāk?
+4. Labākais pēc validācijas testā ir vājāks par bāzi (10,85 pret 11,58). Kā tā var būt?
+5. Kāpēc „Brīvās izejas” ar 1600 spēlēm deva tikai 4,36?
 
 ### Valters
 
