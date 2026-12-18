@@ -1,0 +1,8 @@
+datasets
+scikit-learn==1.10.0
+threadpoolctl
+matplotlib
+pandas
+pyarrow
+numpy
+joblib
