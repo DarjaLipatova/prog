@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8"><title>Čūska</title></head>
+<body style="font-family:sans-serif; max-width:1000px; margin:auto">
+<h1>Čūska ar Q-learning</h1>
+<h2>Saturs</h2>
+<ol><li><a href="#f1">Mācīšanās līknes</a></li><li><a href="#f2">Pirms un pēc</a></li>
+<li><a href="#f3">Salīdzinājums</a></li><li><a href="#f4">Nāves iemesli</a></li>
+<li><a href="#f5">Siltumkarte</a></li></ol>
+<h2>Rezultāti (vidēji āboli, sēklas 42-61)</h2>
+<table border="1" cellpadding="4">
+<tr><th>Aģents</th><th>karte_1</th><th>karte_2</th><th>karte_3</th><th>karte</th></tr>
+<tr><td>Nejaušais</td><td>0.05</td><td>0.05</td><td>0.05</td><td>0.0</td></tr>
+<tr><td>A. Bāzes</td><td>20.25</td><td>11.1</td><td>3.45</td><td>6.15</td></tr>
+<tr><td>B. + epsilon samazināšana</td><td>18.8</td><td>8.6</td><td>7.5</td><td>2.9</td></tr>
+<tr><td>C. + 3 papildpazīmes</td><td>21.0</td><td>10.85</td><td>3.2</td><td>1.65</td></tr>
+<tr><td>D. + treniņš 5 kartēs</td><td>19.75</td><td>17.65</td><td>8.85</td><td>2.6</td></tr>
+</table>
+<h2 id="f1">1. Mācīšanās līknes</h2><img src="1_curves.png" width="900">
+<p>Ar epsilon samazināšanu čūska sākumā daudz izmēģina, beigās spēlē gandrīz bez nejaušiem gājieniem (1. att.).</p>
+<h2 id="f2">2. Pirms un pēc</h2><img src="2_before_after.png" width="900">
+<p>Pēc 10 spēlēm čūska ātri ietriecas sienā, pēc 1000 spēlēm tā mērķtiecīgi iet pie āboliem (2. att.).</p>
+<h2 id="f3">3. Salīdzinājums</h2><img src="3_compare.png" width="900">
+<p>Iemācītais aģents ir daudz labāks par nejaušo. Manā kartē ("karte") tas nav trenēts, tāpēc rezultāts zemāks (3. att.).</p>
+<h2 id="f4">4. Nāves iemesli</h2><img src="4_causes.png" width="700">
+<p>Garākai čūskai biežāk traucē pašas ķermenis, jo pazīmes neredz strupceļus (4. att.).</p>
+<h2 id="f5">5. Siltumkarte</h2><img src="5_heatmap.png" width="900">
+<p>Čūska visbiežāk iet bojā pie iekšējām sienām un stūriem (5. att.).</p>
+</body></html>
