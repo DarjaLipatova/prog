@@ -16,13 +16,15 @@ Turnīra notikumu vēsturē var meklēt tekstu, nešķirojot lielos un mazos bur
 Spiediet **Ctrl+F**, ievadiet meklējamo tekstu un izmantojiet **Iepr.**/**Tālāk**,
 lai pārvietotos starp atrastajiem rezultātiem.
 
-Uzvar bots ar lielāko žetonu skaitu pēc norādītā partiju skaita.
+Uzvar bots ar lielāko žetonu skaitu, kad katrs bots izspēlējis norādīto partiju skaitu. Logā pie galda ir
+16 vietas: ja botu ir vairāk, tie spēlē pēc kārtas (katrā partijā 16, kuri spēlējuši vismazāk). Ja botu daudz,
+kurpi pārmaisa agrāk, lai kārtis partijas vidū nebeigtos.
 Ja bots neatbild 0,5 sekundēs, turnīrs to vairs negaida, ieraksta kļūdu notikumos un
 piemēro minimālo likmi vai `STAND`.
 
 ## Ātrais turnīrs terminālī
 
-`tournament_cli.py` izspēlē turnīru bez loga un pauzēm pēc tiem pašiem noteikumiem (izmanto `tournament.py`
+`tournament_cli.py` izspēlē turnīru bez loga un pauzēm, visi boti katrā partijā (vietu limita nav), pēc tiem pašiem noteikumiem (izmanto `tournament.py`
 spēles kodu). Ik pēc 2 sekundēm izdrukā partijas numuru un līderus, uzreiz paziņo par izstāšanos un botu kļūdām.
 Beigās tabula ar žetoniem, kļūdām un lēnākā izsaukuma laiku.
 

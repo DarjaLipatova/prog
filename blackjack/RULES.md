@@ -2,6 +2,10 @@
 
 Vairāki boti spēlē pie viena galda pret dīleri. Dīleri vada turnīra programma vai, pēc izvēles, cilvēks.
 Visi boti spēlē no vienas kopīgas kurpes: 4 kavas (208 kārtis). To pārmaisa pirms partijas, ja izspēlēti ap 75 % kāršu.
+Ja pie galda ir daudz botu, kurpi pārmaisa agrāk, lai tai pietiktu kāršu visai partijai (vajag 4 kārtis uz katru
+spēlētāju un dīleri + 10). Logā (`tournament.py`) pie galda ir 16 vietas: ja botu ir vairāk, katrā partijā spēlē 16, kuri
+līdz šim izspēlējuši vismazāk partiju, pārējie gaida, bet viņu `history` turpina krāties no tās pašas kurpes.
+Terminālī (`tournament_cli.py`) spēlē visi boti katrā partijā. Katrs bots izspēlē iestatīto partiju skaitu.
 Kavu skaitu un slieksni var mainīt turnīra iestatījumos.
 
 ## 1. Faila novietojums un struktūra

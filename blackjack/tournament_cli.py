@@ -41,6 +41,8 @@ class _Off:
 class HeadlessTournament(BlackjackTournament):
     """`BlackjackTournament` bez Tk loga: tās pašas spēles metodes, zīmēšana izslēgta."""
 
+    seats = None   # terminālī vietu limita nav: visi boti spēlē katrā partijā
+
     def __init__(self, bots, settings, on_event):
         self.bots = bots
         self.settings = settings
@@ -51,6 +53,7 @@ class HeadlessTournament(BlackjackTournament):
         self.after_id = None
         self.log_lines = []
         self.round_number = 0
+        self.seated = []
         self.shoe = make_shoe(settings["decks"])
         self.history = []
         self.dealer_hand = []
@@ -60,6 +63,7 @@ class HeadlessTournament(BlackjackTournament):
             bot.bankroll = settings["bankroll"]
             bot.hands.clear()
             bot.bet = 0
+            bot.played = 0
 
     # Logs un zīmēšana: tikai notikumi, ko vērts parādīt terminālī.
     def _log(self, line: str):
@@ -133,15 +137,15 @@ def play_tournament(bots, settings, args, t_index, stats, clock):
             clock["last"] = time.perf_counter()
             top = sorted(bots, key=lambda b: b.bankroll, reverse=True)[:3]
             leaders = ", ".join(f"{b.name} {game._format_chips(b.bankroll)}" for b in top)
-            total = "" if args.lidz_pedejam else f"/{settings['rounds']}"
-            print(f"[{num(time.perf_counter() - clock['start'])} s] {label}partija {game.round_number}{total}"
+            round_text = str(game.round_number) if args.lidz_pedejam else game._round_label()
+            print(f"[{num(time.perf_counter() - clock['start'])} s] {label}partija {round_text}"
                   f" · spēlē {len(playing)}/{len(bots)} · vadībā: {leaders}", flush=True)
     return game.round_number
 
 
 def main():
     parser = argparse.ArgumentParser(description="Ātrais Blackjack turnīrs terminālī.")
-    parser.add_argument("--partijas", type=int, default=100, help="partiju skaits vienā turnīrā (100)")
+    parser.add_argument("--partijas", type=int, default=100, help="partijas katram botam vienā turnīrā (100)")
     parser.add_argument("--zetoni", type=int, default=1000, help="sākuma žetoni (1000)")
     parser.add_argument("--kavas", type=int, default=4, help="kavu skaits kurpē (4)")
     parser.add_argument("--slieksnis", type=int, default=75, help="pārmaisa, kad izspēlēti %% kāršu (75)")

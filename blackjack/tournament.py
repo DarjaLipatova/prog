@@ -21,6 +21,18 @@ SUITS = ("H", "D", "C", "S")
 SUIT_NAMES = {"H": "♥", "D": "♦", "C": "♣", "S": "♠"}
 RED_SUITS = {"H", "D"}
 BOT_TIME_LIMIT = 0.5
+# Logā pie galda ir 16 vietas (tik ietilpst ekrānā). Ja botu ir vairāk, katrā partijā spēlē 16, kuri līdz šim
+# spēlējuši vismazāk; pārējie gaida. tournament_cli.py vietu limita nav (visi boti katrā partijā).
+SEATS = 16
+
+
+def card_reserve(players: int) -> int:
+    """Cik kāršu jābūt kurpē pirms partijas, lai tās partijas vidū nebeigtos.
+
+    Mērīts ar prog botiem: vidēji 2,7 kārtis uz vietu (arī dīlerim), 22 botu partijā maks. 79, 7 botu maks. 35.
+    Ja kurpē paliek mazāk, to pārmaisa agrāk par slieksni; kavu skaits nemainās (boti rēķina ar 4 kavām).
+    """
+    return 4 * (players + 1) + 10
 
 
 def hand_value(hand: list[str]) -> int:
@@ -81,6 +93,7 @@ class BotPlayer:
     bankroll: float
     hands: list[dict] = field(default_factory=list)
     bet: int = 0
+    played: int = 0   # cik partijas izspēlējis šajā turnīrā
 
 
 def load_bots() -> tuple[list[BotPlayer], list[str]]:
@@ -113,6 +126,8 @@ def load_bots() -> tuple[list[BotPlayer], list[str]]:
 
 
 class BlackjackTournament:
+    seats = SEATS          # vietas pie galda; None = bez limita
+
     def __init__(self, root: tk.Tk):
         self.root = root
         self.root.title("Blackjack botu turnīrs")
@@ -121,6 +136,7 @@ class BlackjackTournament:
 
         self.bots, load_errors = load_bots()
         self.round_number = 0
+        self.seated = []
         self.settings = {}
         self.shoe = []
         self.history = []
@@ -159,7 +175,7 @@ class BlackjackTournament:
             "delay_ms": tk.StringVar(value="200"),
         }
         fields = (
-            ("Partiju skaits", "rounds", 1, 100000),
+            ("Partijas katram botam", "rounds", 1, 100000),
             ("Sākuma čipi", "bankroll", 10, 100000000),
             ("Kavu skaits", "decks", 1, 16),
             ("Jaukt pie izspēlētiem %", "cut_percent", 50, 95),
@@ -281,11 +297,14 @@ class BlackjackTournament:
         self.dealer_hand = []
         self.phase = "ready"
         self.log_lines.clear()
+        self.seated = []
         for bot in self.bots:
             bot.bankroll = self.settings["bankroll"]
             bot.hands.clear()
             bot.bet = 0
-        self._log(f"Jauns turnīrs: {len(self.bots)} boti, {self.settings['rounds']} partijas.")
+            bot.played = 0
+        seats = f", pie galda {self.seats} vietas (spēlē pēc kārtas)" if self._rotating() else ""
+        self._log(f"Jauns turnīrs: {len(self.bots)} boti, {self.settings['rounds']} partijas katram{seats}.")
         self._refresh_scoreboard()
         self._draw_table()
         self._set_status("Turnīrs sagatavots. Sāciet nākamo partiju vai auto režīmu.")
@@ -298,17 +317,19 @@ class BlackjackTournament:
         if self.phase not in {"ready", "round_done"}:
             self._set_status("Vispirms pabeidziet pašreizējo partiju.")
             return
-        if self.round_number >= self.settings["rounds"]:
+        waiting = self._waiting_bots()
+        if not waiting:
             self._finish_tournament()
             return
-        active = [bot for bot in self.bots if bot.bankroll >= 10]
-        if not active:
-            self._finish_tournament()
-            return
+        # Pie galda sēž līdz `seats` botiem, kuri spēlējuši vismazāk (vienādiem — pēc kārtas sarakstā).
+        order = {id(bot): index for index, bot in enumerate(self.bots)}
+        active = sorted(waiting, key=lambda bot: (bot.played, order[id(bot)]))[:self.seats or len(waiting)]
+        active.sort(key=lambda bot: order[id(bot)])
+        self.seated = active
 
         shoe_size = self.settings["decks"] * 52
         cut_size = int(shoe_size * (1 - self.settings["cut_percent"] / 100))
-        if len(self.shoe) < max(2 * len(active) + 2, cut_size):
+        if len(self.shoe) < max(card_reserve(len(active)), cut_size):
             self.shoe = make_shoe(self.settings["decks"])
             self.history = []
             self._log("Kava samaisīta; redzēto kāršu vēsture atiestatīta.")
@@ -321,6 +342,7 @@ class BlackjackTournament:
             bot.bet = 0
             if bot not in active:
                 continue
+            bot.played += 1
             max_allowed = min(200, int(bot.bankroll))
             try:
                 bet = run_with_timeout(
@@ -344,7 +366,10 @@ class BlackjackTournament:
                 bot.hands[0]["cards"].append(self._draw_card(visible=True))
             self.dealer_hand.append(self._draw_card(visible=(len(self.dealer_hand) == 0)))
 
-        self._log(f"Partija {self.round_number}/{self.settings['rounds']} sākusies.")
+        if self._rotating():
+            self._log(f"Partija {self.round_number} sākusies; pie galda: {', '.join(bot.name for bot in active)}.")
+        else:
+            self._log(f"Partija {self.round_number}/{self.settings['rounds']} sākusies.")
         self.phase = "players"
         self._play_all_bots(active)
         if self.phase == "players":
@@ -500,13 +525,26 @@ class BlackjackTournament:
         self._refresh_scoreboard()
         self._draw_table()
         self._set_status(
-            f"Partija {self.round_number}/{self.settings['rounds']} pabeigta. "
+            f"Partija {self._round_label()} pabeigta. "
             f"Dīlerim {dealer_total}{' (bust)' if dealer_bust else ''}."
         )
         if self.auto_running:
             self._schedule_next_round()
-        elif self.round_number >= self.settings["rounds"]:
+        elif not self._waiting_bots():
             self._finish_tournament()
+
+    def _waiting_bots(self) -> list[BotPlayer]:
+        """Boti, kas vēl spēlē (≥ 10 čipi) un nav izspēlējuši visas savas partijas."""
+        return [bot for bot in self.bots if bot.bankroll >= 10 and bot.played < self.settings["rounds"]]
+
+    def _rotating(self) -> bool:
+        return self.seats is not None and len(self.bots) > self.seats
+
+    def _round_label(self) -> str:
+        if not self._rotating():
+            return f"{self.round_number}/{self.settings['rounds']}"
+        least = min((bot.played for bot in self.bots if bot.bankroll >= 10), default=self.settings["rounds"])
+        return f"{self.round_number} (katrs bots ≥ {least}/{self.settings['rounds']})"
 
     def toggle_auto(self):
         if self.auto_running:
@@ -537,7 +575,7 @@ class BlackjackTournament:
     def _schedule_next_round(self, delay=None):
         if not self.auto_running:
             return
-        if self.round_number >= self.settings["rounds"]:
+        if not self._waiting_bots():
             self._finish_tournament()
             return
         wait = self.settings["delay_ms"] if delay is None else delay
@@ -602,6 +640,8 @@ class BlackjackTournament:
             x = column * cell_width + cell_width // 2
             y = 185 + row * 165
             label = f"{bot.name}  |  {self._format_chips(bot.bankroll)} čipi"
+            if self.seated and bot not in self.seated and bot.bankroll >= 10:
+                label += "  ·  gaida"
             self.table.create_text(x, y, text=label, fill="white", font=("Segoe UI", 10, "bold"))
             cards = [(hand["cards"], hand["bet"]) for hand in bot.hands]
             if len(cards) <= 1:
