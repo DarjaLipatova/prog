@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <title>GTSRB ceļa zīmju atpazīšanas atskaite</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 980px; margin: 32px auto; padding: 0 16px; line-height: 1.5; color: #222; }
+    h1, h2 { color: #1b365d; }
+    table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+    th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+    th { background: #f2f5f9; }
+    img { max-width: 100%; height: auto; border: 1px solid #ddd; margin-top: 8px; }
+    .caption { font-size: 0.95em; color: #444; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <h1>GTSRB (43 klases) ceļa zīmju klasifikatora atskaite</h1>
+  <p><strong>Testa precizitāte (Accuracy):</strong> 99.08% |
+     <strong>Testa macro F1:</strong> 98.69%</p>
+
+  <h2>Satura rādītājs</h2>
+  <ul>
+    <li><a href="#fig1">1. att. — Treniņa un validācijas līknes</a></li>
+    <li><a href="#fig2">2. att. — Zīmju minēšanas režģis (3×3)</a></li>
+    <li><a href="#fig3">3. att. — Kļūdu matrica (43×43)</a></li>
+    <li><a href="#fig4">4. att. — Pirmā Conv2D slāņa filtru aktivācijas kartes</a></li>
+    <li><a href="#errors">Kļūdu analīze (3 vispārliecinošākās kļūdas)</a></li>
+  </ul>
+
+  <h2>Eksperimentu kopsavilkums</h2>
+  <table>
+    <thead><tr><th>Eksperiments</th><th>Validācijas precizitāte</th></tr></thead>
+    <tbody><tr><td>1. Bāzes CNN (32x32)</td><td>98.85%</td></tr>
+<tr><td>2. + BatchNorm &amp; Dropout (32x32)</td><td>99.92%</td></tr>
+<tr><td>3. + Augmentācija &amp; 40x40 (Labākais)</td><td>99.94%</td></tr></tbody>
+  </table>
+
+  <h2 id="fig1">1. att. Treniņa un validācijas līknes</h2>
+  <img src="training_curves.png" alt="Treniņa un validācijas līknes">
+  <p class="caption">1. att. Zemākais validācijas <em>loss</em> sasniegts ap 11. epohu; tālākā epohu skaita palielināšana pie nemainīga mācīšanās ātruma var veicināt pārmācīšanos, ko mazina <em>BatchNorm</em>, <em>Dropout</em> un kosinusoidālais mācīšanās ātruma samazinājums.</p>
+
+  <h2 id="fig2">2. att. Zīmju minēšanas režģis</h2>
+  <img src="prediction_grid.png" alt="Zīmju minēšanas režģis">
+  <p class="caption">2. att. Zaļš rāmītis norāda pareizu klasifikāciju, sarkans — kļūdu, bet parakstā redzamas divas visvarbūtīgākās klases (skat. arī 1. att. un 3. att.). Modelis pārliecinoši atpazīst skaidri redzamas zīmes, bet pie izplūdušiem kadriem var sadalīt varbūtību starp radniecīgām klasēm.</p>
+
+  <h2 id="fig3">3. att. Kļūdu matrica (43×43)</h2>
+  <img src="confusion_matrix.png" alt="Kļūdu matrica">
+  <p class="caption">3. att. Visbiežākās savstarpējās kļūdas: 60 km/h → 80 km/h (9 gad.), Apledojums / sniegs → Bīstams pagrieziens pa labi (8 gad.), Ceļa darbi → Galvenais ceļš krustojumā (8 gad.), Vairāki pagriezieni → Galvenais ceļš krustojumā (7 gad.), Citas briesmas → Gājēji (4 gad.) (skat. 2. att. un kļūdu analīzi zemāk). Tās rodas, kad dažādu ātruma ierobežojumu vai virzienu zīmes vizuāli ir ļoti tuvas.</p>
+
+  <h2 id="fig4">4. att. Pirmā Conv2D slāņa filtru aktivācijas kartes</h2>
+  <img src="feature_maps.png" alt="Pirmā Conv2D slāņa filtru aktivācijas kartes">
+  <p class="caption">4. att. Pirmā konvolūcijas slāņa filtri izceļ robežas, kontrastus un kontūru virzienus zīmes iekšienē un pie tās ārējās malas (salīdzini ar 3. att. kļūdu matricu).</p>
+
+  <h2 id="errors">Kļūdu analīze (3 testa attēli ar vislielāko pārliecību)</h2>
+  <ul><li><strong>GTSRB/Final_Test/Images/02494.ppm</strong>: patiesā klase <em>50 km/h</em>, prognozēts <em>30 km/h</em> ar 100.0% pārliecību (līdzīga forma, krāsa vai zems attēla kontrasts).</li><li><strong>GTSRB/Final_Test/Images/06177.ppm</strong>: patiesā klase <em>60 km/h</em>, prognozēts <em>80 km/h</em> ar 99.7% pārliecību (līdzīga forma, krāsa vai zems attēla kontrasts).</li><li><strong>GTSRB/Final_Test/Images/06090.ppm</strong>: patiesā klase <em>Apledojums / sniegs</em>, prognozēts <em>Bīstams pagrieziens pa labi</em> ar 99.6% pārliecību (līdzīga forma, krāsa vai zems attēla kontrasts).</li></ul>
+</body>
+</html>
